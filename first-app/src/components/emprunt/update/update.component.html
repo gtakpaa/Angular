@@ -1,0 +1,23 @@
+<div class="container mt-4">
+    <h2>Modifier un Emprunt</h2>
+    <form (ngSubmit)="updateEmprunt()">
+      <div class="mb-3">
+        <label for="personneId" class="form-label">ID de la Personne</label>
+        <input type="number" class="form-control" id="personneId" [(ngModel)]="emprunt.personneId" name="personneId" required>
+      </div>
+      <div class="mb-3">
+        <label for="livreId" class="form-label">ID du Livre</label>
+        <input type="number" class="form-control" id="livreId" [(ngModel)]="emprunt.livreId" name="livreId" required>
+      </div>
+      <div class="mb-3">
+        <label for="dateEmprunt" class="form-label">Date d'Emprunt</label>
+        <input type="date" class="form-control" id="dateEmprunt" [(ngModel)]="emprunt.dateEmprunt" name="dateEmprunt" required>
+      </div>
+      <div class="mb-3">
+        <label for="dateRetour" class="form-label">Date de Retour</label>
+        <input type="date" class="form-control" id="dateRetour" [(ngModel)]="emprunt.dateRetour" name="dateRetour" required>
+      </div>
+      <button type="submit" class="btn btn-warning">Mettre à jour</button>
+      <a routerLink="/emprunts" class="btn btn-secondary">Retour à la liste</a>
+    </form>
+  </div>

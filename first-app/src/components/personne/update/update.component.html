@@ -1,0 +1,31 @@
+<div class="container mt-4">
+    <h2>Modifier un Livre</h2>
+    <form (ngSubmit)="updatePersonne()" #personneForm="ngForm">
+      <div class="mb-3">
+        <label for="nom" class="form-label">Nom</label>
+        <input type="text" class="form-control" id="nom" [(ngModel)]="personne.nom" name="nom" required #nom="ngModel">
+        <div *ngIf="nom.invalid && (nom.touched || nom.dirty)" class="text-danger">
+          Le nom est requis.
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="prenom" class="form-label">Prenom</label>
+        <input type="text" class="form-control" id="prenom" [(ngModel)]="personne.prenom" name="prenom" required #prenom="ngModel">
+        <div *ngIf="prenom.invalid && (prenom.touched || prenom.dirty)" class="text-danger">
+          L'prenom est requis.
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="status" class="form-label">status</label>
+        <select class="form-select" id="status" [(ngModel)]="personne.status" name="status" required #status="ngModel">
+          <option value="élève">eleve</option>
+          <option value="enseignant">enseignant</option>
+        </select>
+        <div *ngIf="status.invalid && (status.touched || status.dirty)" class="text-danger">
+          La status est requise.
+        </div>
+      </div>
+      <button type="submit" class="btn btn-warning" [disabled]="personneForm.invalid">Mettre à jour</button>
+      <a routerLink="/livres" class="btn btn-secondary">Retour à la liste</a>
+    </form>
+  </div>

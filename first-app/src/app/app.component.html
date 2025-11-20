@@ -1,0 +1,32 @@
+<!-- <p>{{message}}</p>
+<p>{{taux | percent}}</p>
+<p>{{title}}</p>
+<p>{{curencyCode}}</p>
+<p>{{message | uppercase}}</p>
+
+<p>{{montant | currency }}</p>
+
+<h1>Compteur: {{ compteur | async }}</h1>
+<button
+  (click)="incrementer()"
+> Increment </button>
+<button
+  (click)="renitialiser()"
+> Renitialiser </button>
+
+<ul>
+  @for (user of users | async ; track user.id) {
+    <li>{{ user.name }} ({{ user.email }})</li>
+  }
+</ul>
+
+<input type="text" [(ngModel)]="nom" name="nom">
+<p>{{nom}}</p>
+
+<ul>
+  <li *ngFor="let name of names">{{name}}</li>
+</ul>
+
+<a routerLink="/livres">liste des livres</a>
+-->
+<router-outlet />

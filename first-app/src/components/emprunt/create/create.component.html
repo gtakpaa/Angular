@@ -1,0 +1,89 @@
+<div class="container mt-4">
+    <h2 class="mb-4">Ajouter un Emprunt</h2>
+  
+    <!-- Affichage du message d'erreur général -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  
+    <form (ngSubmit)="createEmprunt(empruntForm)" #empruntForm="ngForm">
+      <!-- Champ Sélection de la Personne -->
+      <div class="mb-3">
+        <label for="personneId" class="form-label">Sélectionner une Personne</label>
+        <select
+          class="form-control"
+          id="personneId"
+          [(ngModel)]="emprunt.personneId"
+          name="personneId"
+          required
+          #personneId="ngModel"
+        >
+          <option value="" disabled selected>Choisir une personne</option>
+          <option *ngFor="let personne of personnes" [value]="personne.id">{{ personne.nom }} {{ personne.prenom }}</option>
+        </select>
+        <!-- Message d'erreur pour la sélection de la Personne -->
+        <div *ngIf="personneId.invalid && (personneId.touched || personneId.dirty)" class="text-danger">
+          <div *ngIf="personneId.errors?.['required']">La personne est requise.</div>
+        </div>
+      </div>
+  
+      <!-- Champ Sélection du Livre -->
+      <div class="mb-3">
+        <label for="livreId" class="form-label">Sélectionner un Livre</label>
+        <select
+          class="form-control"
+          id="livreId"
+          [(ngModel)]="emprunt.livreId"
+          name="livreId"
+          required
+          #livreId="ngModel"
+        >
+          <option value="" disabled selected>Choisir un livre</option>
+          <option *ngFor="let livre of livres" [value]="livre.id">{{ livre.titre }}</option>
+        </select>
+        <!-- Message d'erreur pour la sélection du Livre -->
+        <div *ngIf="livreId.invalid && (livreId.touched || livreId.dirty)" class="text-danger">
+          <div *ngIf="livreId.errors?.['required']">Le livre est requis.</div>
+        </div>
+      </div>
+  
+      <!-- Champ Date d'Emprunt -->
+      <div class="mb-3">
+        <label for="dateEmprunt" class="form-label">Date d'Emprunt</label>
+        <input
+          type="date"
+          class="form-control"
+          id="dateEmprunt"
+          [(ngModel)]="emprunt.dateEmprunt"
+          name="dateEmprunt"
+          required
+          #dateEmprunt="ngModel"
+        >
+        <!-- Message d'erreur pour Date d'Emprunt -->
+        <div *ngIf="dateEmprunt.invalid && (dateEmprunt.touched || dateEmprunt.dirty)" class="text-danger">
+          <div *ngIf="dateEmprunt.errors?.['required']">La date d'emprunt est requise.</div>
+        </div>
+      </div>
+  
+      <!-- Champ Date de Retour -->
+      <div class="mb-3">
+        <label for="dateRetour" class="form-label">Date de Retour</label>
+        <input
+          type="date"
+          class="form-control"
+          id="dateRetour"
+          [(ngModel)]="emprunt.dateRetour"
+          name="dateRetour"
+          required
+          #dateRetour="ngModel"
+        >
+        <!-- Message d'erreur pour Date de Retour -->
+        <div *ngIf="dateRetour.invalid && (dateRetour.touched || dateRetour.dirty)" class="text-danger">
+          <div *ngIf="dateRetour.errors?.['required']">La date de retour est requise.</div>
+        </div>
+      </div>
+  
+      <!-- Bouton de Soumission -->
+      <button type="submit" class="btn btn-success" [disabled]="empruntForm.invalid">Créer</button>
+    </form>
+  </div>
